@@ -1,8 +1,8 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
-import { Bell, CalendarClock, CircleDollarSign, UserPlus, Building2 } from "lucide-react"
+import { Bell, CalendarClock, CircleDollarSign, UserPlus, Building2, X } from "lucide-react"
 
 import {
   DropdownMenu,
@@ -14,6 +14,8 @@ import { formatRelativeTime } from "@/lib/format"
 import {
   listMyNotifications,
   markAllNotificationsRead,
+  deleteNotification,
+  deleteAllNotifications,
   markNotificationRead,
   type NotificationView,
 } from "@/modules/notification/actions"
@@ -36,9 +38,15 @@ export function NotificationBell() {
   const [open, setOpen] = useState(false)
   const router = useRouter()
 
+  // Só a resposta mais recente vale: uma busca que demorou (ex: a que
+  // roda ao abrir o menu) não pode trazer de volta um aviso já excluído.
+  const requestSeq = useRef(0)
   const refresh = useCallback(() => {
+    const seq = ++requestSeq.current
     listMyNotifications()
-      .then(setNotifications)
+      .then((items) => {
+        if (seq === requestSeq.current) setNotifications(items)
+      })
       .catch(() => {})
   }, [])
 
@@ -60,10 +68,24 @@ export function NotificationBell() {
       router.push(notification.href)
     }
     if (notification.kind !== "event" || notification.read) return
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === notification.id ? { ...n, read: true } : n))
-    )
+    setNotifications((prev) => prev.map((n) => (n.id === notification.id ? { ...n, read: true } : n)))
     await markNotificationRead(notification.id).catch(() => {})
+  }
+
+  async function handleDelete(notification: NotificationView) {
+    requestSeq.current++
+    setNotifications((prev) => prev.filter((n) => n.id !== notification.id))
+    await deleteNotification(notification.id).catch(() => {})
+    refresh()
+  }
+
+  async function handleDeleteAll() {
+    requestSeq.current++
+    setNotifications((prev) => prev.filter((n) => n.kind !== "event"))
+    setLoading(true)
+    await deleteAllNotifications().catch(() => {})
+    setLoading(false)
+    refresh()
   }
 
   async function handleMarkAllRead() {
@@ -92,16 +114,28 @@ export function NotificationBell() {
       <DropdownMenuContent align="end" className="w-80">
         <div className="flex items-center justify-between px-1">
           <DropdownMenuLabel className="px-0">Notificações</DropdownMenuLabel>
-          {notifications.some((n) => n.kind === "event" && !n.read) ? (
-            <button
-              type="button"
-              onClick={handleMarkAllRead}
-              disabled={loading}
-              className="px-2 py-1 text-xs text-primary hover:underline disabled:opacity-50"
-            >
-              Marcar todas como lidas
-            </button>
-          ) : null}
+          <div className="flex items-center">
+            {notifications.some((n) => n.kind === "event" && !n.read) ? (
+              <button
+                type="button"
+                onClick={handleMarkAllRead}
+                disabled={loading}
+                className="px-2 py-1 text-xs text-primary hover:underline disabled:opacity-50"
+              >
+                Marcar como lidas
+              </button>
+            ) : null}
+            {notifications.some((n) => n.kind === "event") ? (
+              <button
+                type="button"
+                onClick={handleDeleteAll}
+                disabled={loading}
+                className="px-2 py-1 text-xs text-muted-foreground hover:text-destructive hover:underline disabled:opacity-50"
+              >
+                Limpar todas
+              </button>
+            ) : null}
+          </div>
         </div>
 
         {notifications.length === 0 ? (
@@ -114,32 +148,43 @@ export function NotificationBell() {
             {notifications.map((notification) => {
               const Icon = iconFor(notification)
               return (
-                <button
-                  key={notification.id}
-                  type="button"
-                  onClick={() => handleItemClick(notification)}
-                  className="flex w-full items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm transition-colors hover:bg-secondary"
-                >
-                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-muted-foreground">
-                    <Icon className="size-3.5" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-1.5">
-                      <span className="truncate font-medium text-foreground">{notification.title}</span>
-                      {notification.kind === "event" && !notification.read ? (
-                        <span className="size-1.5 shrink-0 rounded-full bg-primary" />
+                <div key={notification.id} className="group relative">
+                  <button
+                    type="button"
+                    onClick={() => handleItemClick(notification)}
+                    className="flex w-full items-start gap-2.5 rounded-lg px-2 py-2 pr-8 text-left text-sm transition-colors hover:bg-secondary"
+                  >
+                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-muted-foreground">
+                      <Icon className="size-3.5" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-1.5">
+                        <span className="truncate font-medium text-foreground">{notification.title}</span>
+                        {notification.kind === "event" && !notification.read ? (
+                          <span className="size-1.5 shrink-0 rounded-full bg-primary" />
+                        ) : null}
+                      </span>
+                      <span className="block truncate text-xs text-muted-foreground">{notification.message}</span>
+                      {notification.kind === "event" ? (
+                        <span className="text-[11px] text-muted-foreground/70">
+                          {formatRelativeTime(notification.createdAt)}
+                        </span>
                       ) : null}
                     </span>
-                    <span className="block truncate text-xs text-muted-foreground">
-                      {notification.message}
-                    </span>
-                    {notification.kind === "event" ? (
-                      <span className="text-[11px] text-muted-foreground/70">
-                        {formatRelativeTime(notification.createdAt)}
-                      </span>
-                    ) : null}
-                  </span>
-                </button>
+                  </button>
+                  {/* Lembrete de agenda/vencimento não tem X: some sozinho quando resolvido. */}
+                  {notification.kind === "event" ? (
+                    <button
+                      type="button"
+                      aria-label="Excluir notificação"
+                      title="Excluir"
+                      onClick={() => handleDelete(notification)}
+                      className="absolute top-2 right-1.5 flex size-6 items-center justify-center rounded-md text-muted-foreground opacity-100 transition-opacity hover:bg-background hover:text-destructive sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+                    >
+                      <X className="size-3.5" />
+                    </button>
+                  ) : null}
+                </div>
               )
             })}
           </div>

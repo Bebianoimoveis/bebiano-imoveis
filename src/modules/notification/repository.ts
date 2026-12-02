@@ -125,3 +125,11 @@ export async function resolveNotificationLinks(items: StoredNotification[]): Pro
 
   return links
 }
+
+export function deleteNotification(id: string, userId: string) {
+  return prisma.notification.deleteMany({ where: { id, userId } })
+}
+
+export function deleteAllNotifications(userId: string) {
+  return prisma.notification.deleteMany({ where: { userId } })
+}

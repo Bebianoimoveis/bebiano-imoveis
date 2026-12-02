@@ -156,3 +156,16 @@ export async function markAllNotificationsRead() {
   const session = await requireSession()
   await notificationRepository.markAllRead(session.user.id)
 }
+
+// Só apaga aviso gravado. Lembrete (agenda/vencimento) não é apagável:
+// ele some sozinho quando o compromisso ou o lançamento é resolvido.
+export async function deleteNotification(id: string) {
+  const session = await requireSession()
+  if (id.includes(":")) return
+  await notificationRepository.deleteNotification(id, session.user.id)
+}
+
+export async function deleteAllNotifications() {
+  const session = await requireSession()
+  await notificationRepository.deleteAllNotifications(session.user.id)
+}
