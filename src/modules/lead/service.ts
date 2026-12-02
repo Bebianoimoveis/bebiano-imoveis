@@ -79,14 +79,16 @@ export async function submitPublicContactRequest(
     attribution: toLeadAttribution(resolved),
   })
 
-  if (result.isNewLead) {
-    void notificationService.notifyNewLead({
-      id: result.lead.id,
-      name: result.lead.name,
-      realtorId: result.lead.realtorId,
-      origin: "site",
-    })
-  }
+  // Avisa sempre: lead novo ou alguém que já era lead voltando a falar.
+  // Com await: sem ele a Vercel pode encerrar a função antes de gravar.
+  await notificationService.notifyNewLead({
+    id: result.lead.id,
+    name: result.lead.name,
+    realtorId: result.lead.realtorId,
+    origin: "site",
+    returning: !result.isNewLead,
+    kind: "contact",
+  })
 
   return result
 }
@@ -119,14 +121,16 @@ export async function submitPublicVisitRequest(input: VisitRequestInput) {
     attribution: toLeadAttribution(resolved),
   })
 
-  if (result.isNewLead) {
-    void notificationService.notifyNewLead({
-      id: result.lead.id,
-      name: result.lead.name,
-      realtorId: result.lead.realtorId,
-      origin: "site",
-    })
-  }
+  // Avisa sempre: lead novo ou alguém que já era lead voltando a falar.
+  // Com await: sem ele a Vercel pode encerrar a função antes de gravar.
+  await notificationService.notifyNewLead({
+    id: result.lead.id,
+    name: result.lead.name,
+    realtorId: result.lead.realtorId,
+    origin: "site",
+    returning: !result.isNewLead,
+    kind: "visit",
+  })
 
   return result
 }

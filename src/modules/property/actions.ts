@@ -82,7 +82,7 @@ export async function createProperty(input: unknown) {
     metadata: { code: property.code },
   })
 
-  void notificationService.notifyNewProperty(
+  await notificationService.notifyNewProperty(
     { id: property.id, title: property.title, code: property.code },
     session.user.id
   )

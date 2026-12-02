@@ -206,7 +206,7 @@ export async function createLeadManually(input: unknown) {
     entityId: lead.id,
   })
 
-  void notificationService.notifyNewLead(
+  await notificationService.notifyNewLead(
     { id: lead.id, name: lead.name, realtorId: lead.realtorId, origin: lead.origin },
     session.user.id
   )

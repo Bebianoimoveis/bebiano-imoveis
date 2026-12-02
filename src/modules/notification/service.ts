@@ -1,9 +1,35 @@
 import * as notificationRepository from "@/modules/notification/repository"
 
+function leadNotificationText(lead: { name: string; origin: string; returning?: boolean; kind?: "contact" | "visit" }) {
+  if (lead.kind === "visit") {
+    return {
+      title: lead.returning ? "Lead pediu visita" : "Novo lead",
+      message: lead.returning
+        ? `${lead.name} já era lead e pediu uma visita pelo site.`
+        : `${lead.name} pediu uma visita pelo site e precisa de contato.`,
+    }
+  }
+  if (lead.returning) {
+    return {
+      title: "Lead voltou a falar",
+      message: `${lead.name} já era lead e mandou uma nova mensagem pelo site.`,
+    }
+  }
+  return { title: "Novo lead", message: `${lead.name} chegou (${lead.origin}) e precisa de contato.` }
+}
+
 // Melhor esforço: uma falha ao gravar notificação nunca pode derrubar o
 // fluxo principal (criar lead, criar imóvel) que disparou o aviso.
 export async function notifyNewLead(
-  lead: { id: string; name: string; realtorId: string | null; origin: string },
+  lead: {
+    id: string
+    name: string
+    realtorId: string | null
+    origin: string
+    // true quando a pessoa já era lead e mandou contato de novo.
+    returning?: boolean
+    kind?: "contact" | "visit"
+  },
   excludeUserId?: string
 ) {
   try {
@@ -23,8 +49,7 @@ export async function notifyNewLead(
       [...recipientIds].map((userId) =>
         notificationRepository.createNotification({
           userId,
-          title: "Novo lead",
-          message: `${lead.name} chegou (${lead.origin}) e precisa de contato.`,
+          ...leadNotificationText(lead),
         })
       )
     )
