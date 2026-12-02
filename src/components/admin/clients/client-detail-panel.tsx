@@ -40,7 +40,8 @@ import { ProposalFormDialog } from "@/components/admin/proposals/proposal-form-d
 import { ProposalStatusBadge } from "@/components/admin/proposals/proposal-status-badge"
 import { ContractStatusBadge } from "@/components/admin/contracts/contract-status-badge"
 import { ManualContractFormDialog } from "@/components/admin/contracts/manual-contract-form-dialog"
-import { getAdminClient, deleteClient } from "@/modules/client/actions"
+import { getAdminClient, deleteClient, logClientContact, type ClientContactType } from "@/modules/client/actions"
+import { ClientContactCounter } from "@/components/admin/clients/client-contact-counter"
 import { formatCurrency, formatDateBR, formatDateTimeBR } from "@/lib/format"
 import type { AdminClientDetail as ClientDetail } from "@/modules/client/actions"
 import { actionErrorMessage } from "@/lib/action-error"
@@ -82,6 +83,23 @@ export function ClientDetailPanel({
   function refetch() {
     if (!clientId) return
     getAdminClient(clientId).then(setClient)
+  }
+
+  // Clicar em WhatsApp/Ligar/E-mail conta um contato (coluna "Contatos"
+  // da lista e o contador aqui do painel).
+  function logContact(type: ClientContactType) {
+    if (!clientId) return
+    logClientContact(clientId, type, "button")
+      .then(() => {
+        refetch()
+        router.refresh()
+      })
+      .catch(() => {})
+  }
+
+  function refreshAfterContactChange() {
+    refetch()
+    router.refresh()
   }
 
   function handleDelete() {
@@ -155,7 +173,7 @@ export function ClientDetailPanel({
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <Button asChild size="sm" variant="outline" className="gap-1.5">
-                <a href={`tel:${client.phone}`}>
+                <a href={`tel:${client.phone}`} onClick={() => logContact("CALL")}>
                   <Phone className="size-3.5" /> Ligar
                 </a>
               </Button>
@@ -164,13 +182,14 @@ export function ClientDetailPanel({
                   href={`https://wa.me/${whatsappNumber(client.phone)}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => logContact("WHATSAPP")}
                 >
                   <WhatsAppIcon className="size-3.5" /> WhatsApp
                 </a>
               </Button>
               {client.email ? (
                 <Button asChild size="sm" variant="outline" className="gap-1.5">
-                  <a href={`mailto:${client.email}`}>
+                  <a href={`mailto:${client.email}`} onClick={() => logContact("EMAIL")}>
                     <Mail className="size-3.5" /> E-mail
                   </a>
                 </Button>
@@ -208,6 +227,12 @@ export function ClientDetailPanel({
                 </AlertDialogContent>
               </AlertDialog>
             </div>
+
+            <ClientContactCounter
+              clientId={client.id}
+              count={client.interactions.filter((interaction) => interaction.type !== "NOTE").length}
+              onChange={refreshAfterContactChange}
+            />
           </div>
 
           <Tabs defaultValue="geral" className="flex min-h-0 flex-1 flex-col">

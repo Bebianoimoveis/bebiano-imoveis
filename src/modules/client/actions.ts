@@ -379,3 +379,36 @@ export async function saveClientPreference(clientId: string, input: unknown) {
 
   revalidatePath("/admin/clientes")
 }
+
+export type ClientContactType = "WHATSAPP" | "CALL" | "EMAIL" | "VISIT"
+
+const CONTACT_DESCRIPTIONS: Record<ClientContactType, { button: string; manual: string }> = {
+  WHATSAPP: { button: "Chamou no WhatsApp pelo painel.", manual: "Contato por WhatsApp (registrado à mão)." },
+  CALL: { button: "Ligou pelo painel.", manual: "Ligação (registrada à mão)." },
+  EMAIL: { button: "Abriu um e-mail pelo painel.", manual: "Contato por e-mail (registrado à mão)." },
+  VISIT: { button: "Visita.", manual: "Visita (registrada à mão)." },
+}
+
+// Conta um contato com o cliente. "button" = clicou em WhatsApp/Ligar/
+// E-mail no painel; "manual" = o "+" da contagem de contatos.
+export async function logClientContact(clientId: string, type: ClientContactType, source: "button" | "manual") {
+  const session = await requireSession()
+  await assertCanManageClient(session, clientId)
+  if (!(type in CONTACT_DESCRIPTIONS)) throw new UserError("Tipo de contato inválido.")
+
+  await clientRepository.createClientInteraction({
+    clientId,
+    userId: session.user.id,
+    type,
+    description: CONTACT_DESCRIPTIONS[type][source === "manual" ? "manual" : "button"],
+  })
+  revalidatePath("/admin/clientes")
+}
+
+export async function removeLastClientContact(clientId: string) {
+  const session = await requireSession()
+  await assertCanManageClient(session, clientId)
+  const count = await clientRepository.deleteLastClientContact(clientId)
+  if (count === 0) throw new UserError("Nenhum contato para remover.")
+  revalidatePath("/admin/clientes")
+}

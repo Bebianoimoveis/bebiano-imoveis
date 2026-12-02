@@ -8,10 +8,12 @@ import { motion } from "motion/react"
 export function DashboardSection({
   index,
   className,
+  id,
   children,
 }: {
   index: number
   className?: string
+  id?: string
   children: React.ReactNode
 }) {
   return (
@@ -20,6 +22,7 @@ export function DashboardSection({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
       className={className}
+      id={id}
     >
       {children}
     </motion.div>

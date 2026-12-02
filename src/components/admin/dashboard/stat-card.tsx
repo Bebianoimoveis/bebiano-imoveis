@@ -19,6 +19,7 @@ export function StatCard({
   previousValue,
   currentValue,
   href,
+  active,
 }: {
   icon: React.ReactNode
   label: string
@@ -30,6 +31,8 @@ export function StatCard({
   /** Se informado, o card inteiro vira um link (ex: KPI de status leva
    *  pra listagem já filtrada por aquele status). */
   href?: string
+  /** Card que está filtrando a lista agora (destacado). */
+  active?: boolean
 }) {
   const delta =
     previousValue !== undefined && currentValue !== undefined
@@ -57,7 +60,8 @@ export function StatCard({
       transition={{ duration: 0.2 }}
       className={cn(
         "group rounded-xl border border-border/60 bg-card p-2.5 shadow-sm transition-shadow hover:shadow-lg hover:shadow-black/20 sm:rounded-[20px] sm:p-5",
-        href && "cursor-pointer hover:border-primary/40"
+        href && "cursor-pointer hover:border-primary/40",
+        active && "border-primary ring-1 ring-primary/40"
       )}
     >
       {/* No mobile o ícone fica ao lado do valor (uma linha só) e a

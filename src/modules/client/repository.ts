@@ -8,7 +8,9 @@ type TransactionClient = Prisma.TransactionClient
 const clientListInclude = {
   city: { select: { id: true, name: true, state: true } },
   realtor: { include: { user: { select: { id: true, name: true } } } },
-  _count: { select: { leads: true, proposals: true } },
+  // interactions: só contato de verdade (WhatsApp, ligação, e-mail, visita);
+  // nota interna não conta.
+  _count: { select: { leads: true, proposals: true, interactions: { where: { type: { not: "NOTE" } } } } },
 } satisfies Prisma.ClientInclude
 
 const clientDetailInclude = {
@@ -227,4 +229,16 @@ export async function findClientForSelfForm(id: string) {
 
 export async function updateClientSelfData(id: string, data: Prisma.ClientUpdateInput) {
   return prisma.client.update({ where: { id }, data: { ...data, lastInteractionAt: new Date() }, select: { id: true } })
+}
+
+// Desfaz o último contato registrado (o "−" da contagem de contatos).
+export async function deleteLastClientContact(clientId: string) {
+  const last = await prisma.clientInteraction.findFirst({
+    where: { clientId, type: { not: "NOTE" } },
+    orderBy: { createdAt: "desc" },
+    select: { id: true },
+  })
+  if (!last) return 0
+  const { count } = await prisma.clientInteraction.deleteMany({ where: { id: last.id, clientId } })
+  return count
 }

@@ -1,5 +1,6 @@
 "use client"
 
+import { useRouter } from "next/navigation"
 import { HelpCircle, Star } from "lucide-react"
 
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon"
@@ -11,6 +12,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { formatRelativeTime } from "@/lib/format"
 import type { ClientListItem } from "@/modules/client/repository"
 import { whatsappNumber } from "@/lib/phone"
+import { logClientContact } from "@/modules/client/actions"
 
 // A última coluna (ações) é de largura fixa (32px, igual ao botão "...")
 // em vez de "auto" nos dois grids — com "auto" o cabeçalho (que não tem
@@ -38,13 +40,20 @@ function HeaderHint({ label, hint }: { label: string; hint: string }) {
   )
 }
 
-function ClientWhatsappLink({ phone }: { phone: string }) {
+// Abrir o WhatsApp daqui também conta um contato (coluna "Contatos").
+function ClientWhatsappLink({ clientId, phone }: { clientId: string; phone: string }) {
+  const router = useRouter()
   return (
     <a
       href={`https://wa.me/${whatsappNumber(phone)}`}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation()
+        logClientContact(clientId, "WHATSAPP", "button")
+          .then(() => router.refresh())
+          .catch(() => {})
+      }}
       className="text-muted-foreground hover:text-emerald-500"
       aria-label="WhatsApp"
     >
@@ -69,7 +78,7 @@ export function ClientListView({
         <span>Corretor</span>
         <HeaderHint
           label="Contatos"
-          hint="Quantas vezes esse cliente demonstrou interesse (site, WhatsApp, indicação etc.), incluindo o contato que originou esse cadastro."
+          hint="Quantas vezes a equipe falou com esse cliente: WhatsApp, ligação, e-mail ou visita. Sobe sozinho ao clicar no WhatsApp (aqui na lista ou no cadastro) e em Ligar/E-mail no cadastro. Para corrigir, abra o cliente e use − e +."
         />
         <HeaderHint
           label="Propostas"
@@ -109,11 +118,11 @@ export function ClientListView({
               <span className="truncate">
                 {client.city ? `${client.city.name} - ${client.city.state}` : "Cidade não informada"}
               </span>
-              <ClientWhatsappLink phone={client.phone} />
+              <ClientWhatsappLink clientId={client.id} phone={client.phone} />
             </div>
 
             <div className="flex items-center gap-4 text-xs text-muted-foreground">
-              <span>{client._count.leads} contato(s)</span>
+              <span>{client._count.interactions} contato(s)</span>
               <span>{client._count.proposals} proposta(s)</span>
               <span className="ml-auto">{formatRelativeTime(client.lastInteractionAt)}</span>
             </div>
@@ -144,14 +153,14 @@ export function ClientListView({
 
             <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
               {client.city ? `${client.city.name} - ${client.city.state}` : "—"}
-              <ClientWhatsappLink phone={client.phone} />
+              <ClientWhatsappLink clientId={client.id} phone={client.phone} />
             </div>
 
             <div>
               <PropertyRealtor realtor={client.realtor} />
             </div>
 
-            <div className="text-sm text-muted-foreground">{client._count.leads}</div>
+            <div className="text-sm text-muted-foreground">{client._count.interactions}</div>
 
             <div className="text-sm text-muted-foreground">{client._count.proposals}</div>
 
