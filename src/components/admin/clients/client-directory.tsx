@@ -1,10 +1,9 @@
 "use client"
 
-import { useState } from "react"
-
 import { ClientListView } from "@/components/admin/clients/client-list-view"
 import { ClientCardsView } from "@/components/admin/clients/client-cards-view"
 import { ClientDetailPanel } from "@/components/admin/clients/client-detail-panel"
+import { useOpenFromUrl } from "@/hooks/use-open-from-url"
 import type { ClientListItem } from "@/modules/client/repository"
 
 type RealtorOption = { id: string; user: { name: string } }
@@ -24,7 +23,7 @@ export function ClientDirectory({
   cities: CityOption[]
   propertyTypes: PropertyTypeOption[]
 }) {
-  const [openClientId, setOpenClientId] = useState<string | null>(null)
+  const [openClientId, setOpenClientId] = useOpenFromUrl()
 
   return (
     <>

@@ -38,7 +38,7 @@ export function ClientFiltersSheet({
   const [open, setOpen] = useState(false)
 
   const activeCount = [...searchParams.keys()].filter(
-    (key) => !["page", "search", "view"].includes(key)
+    (key) => !["page", "search", "view", "abrir"].includes(key)
   ).length
 
   function updateField(key: string, value: string) {

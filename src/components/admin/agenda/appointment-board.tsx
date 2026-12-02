@@ -17,6 +17,7 @@ import { AppointmentKanban } from "@/components/admin/agenda/appointment-kanban"
 import { AppointmentMonthView } from "@/components/admin/agenda/appointment-month-view"
 import { AppointmentTimeGrid } from "@/components/admin/agenda/appointment-time-grid"
 import { AppointmentDetailPanel } from "@/components/admin/agenda/appointment-detail-panel"
+import { useOpenFromUrl } from "@/hooks/use-open-from-url"
 import { rescheduleAppointment } from "@/modules/appointment/actions"
 import type { AppointmentListItem } from "@/modules/appointment/repository"
 import type { AppointmentView } from "@/components/admin/agenda/appointment-view-toggle"
@@ -72,7 +73,7 @@ export function AppointmentBoard({
     router.push(`${pathname}?${params.toString()}`)
   }
   const [appointments, setAppointments] = useState(initialAppointments)
-  const [openId, setOpenId] = useState<string | null>(null)
+  const [openId, setOpenId] = useOpenFromUrl()
 
   useEffect(() => setAppointments(initialAppointments), [initialAppointments])
 

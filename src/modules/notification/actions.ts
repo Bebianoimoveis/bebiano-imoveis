@@ -26,9 +26,17 @@ export type NotificationView = {
   // quando a condição deixa de valer — não fica gravado no banco nem
   // pode ser marcado como lido individualmente.
   kind: "event" | "reminder"
+  // Para onde o clique leva (lead, cliente, imóvel, compromisso...).
+  href?: string
 }
 
 const DUE_SOON_DAYS = 3
+
+// Dia do compromisso em Brasília, no formato que a agenda usa (?date=).
+function agendaHref(appointment: { id: string; scheduledAt: Date | string }) {
+  const day = new Date(appointment.scheduledAt).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" })
+  return `/admin/agenda?view=day&date=${day}&abrir=${appointment.id}`
+}
 
 // Lembretes de agenda/vencimento não são eventos — são um estado que vale
 // "enquanto durar". Calcular na hora (em vez de gravar e ter que manter
@@ -57,6 +65,7 @@ async function buildLiveReminders(
         read: false,
         createdAt: new Date(appointment.scheduledAt),
         kind: "reminder",
+        href: agendaHref(appointment),
       })
     }
 
@@ -86,6 +95,7 @@ async function buildLiveReminders(
         read: false,
         createdAt: new Date(appointment.scheduledAt),
         kind: "reminder",
+        href: agendaHref(appointment),
       })
     }
   } catch {
@@ -105,6 +115,7 @@ async function buildLiveReminders(
         read: false,
         createdAt: new Date(entry.dueDate),
         kind: "reminder",
+        href: `/admin/financeiro?tab=lancamentos&abrir=${entry.id}`,
       })
     }
   }
@@ -120,6 +131,8 @@ export async function listMyNotifications(): Promise<NotificationView[]> {
     buildLiveReminders(session),
   ])
 
+  const links = await notificationRepository.resolveNotificationLinks(stored).catch(() => new Map<string, string>())
+
   const events: NotificationView[] = stored.map((notification) => ({
     id: notification.id,
     title: notification.title,
@@ -127,6 +140,7 @@ export async function listMyNotifications(): Promise<NotificationView[]> {
     read: notification.read,
     createdAt: notification.createdAt,
     kind: "event",
+    href: links.get(notification.id),
   }))
 
   return [...reminders, ...events].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())

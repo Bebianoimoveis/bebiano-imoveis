@@ -45,7 +45,7 @@ export function FinancialFiltersSheet({
   const searchParams = useSearchParams()
   const [open, setOpen] = useState(false)
 
-  const activeCount = [...searchParams.keys()].filter((key) => !["page", "search", "tab"].includes(key)).length
+  const activeCount = [...searchParams.keys()].filter((key) => !["page", "search", "tab", "abrir"].includes(key)).length
 
   function updateField(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString())

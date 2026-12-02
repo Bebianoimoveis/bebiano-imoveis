@@ -37,7 +37,7 @@ export function LeadFiltersSheet({
   const [open, setOpen] = useState(false)
 
   const activeCount = [...searchParams.keys()].filter(
-    (key) => !["page", "search", "stage", "view"].includes(key)
+    (key) => !["page", "search", "stage", "view", "abrir"].includes(key)
   ).length
 
   function updateField(key: string, value: string) {

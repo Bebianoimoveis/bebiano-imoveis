@@ -8,6 +8,7 @@ import { toast } from "sonner"
 import { LeadKanbanColumn } from "@/components/admin/leads/lead-kanban-column"
 import { LeadMobileList } from "@/components/admin/leads/lead-mobile-list"
 import { LeadDetailPanel } from "@/components/admin/leads/lead-detail-panel"
+import { useOpenFromUrl } from "@/hooks/use-open-from-url"
 import { LeadCreateSheet } from "@/components/admin/leads/lead-create-sheet"
 import { LEAD_STAGE_ORDER } from "@/components/admin/leads/lead-stage"
 import { updateLeadStage } from "@/modules/lead/actions"
@@ -26,7 +27,7 @@ export function LeadCrmBoard({
 }) {
   const router = useRouter()
   const [leads, setLeads] = useState(initialLeads)
-  const [openLeadId, setOpenLeadId] = useState<string | null>(null)
+  const [openLeadId, setOpenLeadId] = useOpenFromUrl()
   const [createStage, setCreateStage] = useState<LeadStage | null>(null)
 
   useEffect(() => setLeads(initialLeads), [initialLeads])

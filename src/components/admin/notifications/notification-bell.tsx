@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
+import { useRouter } from "next/navigation"
 import { Bell, CalendarClock, CircleDollarSign, UserPlus, Building2 } from "lucide-react"
 
 import {
@@ -33,6 +34,7 @@ export function NotificationBell() {
   const [notifications, setNotifications] = useState<NotificationView[]>([])
   const [loading, setLoading] = useState(false)
   const [open, setOpen] = useState(false)
+  const router = useRouter()
 
   const refresh = useCallback(() => {
     listMyNotifications()
@@ -53,6 +55,10 @@ export function NotificationBell() {
   const unreadCount = notifications.filter((n) => !n.read).length
 
   async function handleItemClick(notification: NotificationView) {
+    if (notification.href) {
+      setOpen(false)
+      router.push(notification.href)
+    }
     if (notification.kind !== "event" || notification.read) return
     setNotifications((prev) =>
       prev.map((n) => (n.id === notification.id ? { ...n, read: true } : n))
@@ -68,7 +74,7 @@ export function NotificationBell() {
   }
 
   return (
-    <DropdownMenu onOpenChange={setOpen}>
+    <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
         <button
           type="button"

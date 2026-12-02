@@ -7,6 +7,7 @@ import { FinancialCardsView } from "@/components/admin/financial/financial-cards
 import { FinancialListView } from "@/components/admin/financial/financial-list-view"
 import { FinancialEntryDetailPanel } from "@/components/admin/financial/financial-entry-detail-panel"
 import { FinancialEntryFormSheet } from "@/components/admin/financial/financial-entry-form-sheet"
+import { useOpenFromUrl } from "@/hooks/use-open-from-url"
 import type { FinancialEntryListItem } from "@/modules/financial/repository"
 
 type ClientOption = { id: string; name: string }
@@ -24,7 +25,7 @@ export function FinancialDirectory({
   realtors: RealtorOption[]
   properties: PropertyOption[]
 }) {
-  const [openId, setOpenId] = useState<string | null>(null)
+  const [openId, setOpenId] = useOpenFromUrl()
   const [editingEntry, setEditingEntry] = useState<FinancialEntryListItem | null>(null)
 
   return (
