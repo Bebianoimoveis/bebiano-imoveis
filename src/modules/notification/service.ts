@@ -55,3 +55,28 @@ export async function notifyNewProperty(
     console.error("notifyNewProperty falhou", error)
   }
 }
+
+// Cliente preencheu os próprios dados pelo link enviado no WhatsApp.
+export async function notifyClientSelfUpdate(client: { name: string; realtorId: string | null }) {
+  try {
+    const recipientIds = new Set<string>()
+    if (client.realtorId) {
+      const userId = await notificationRepository.findUserIdByRealtorId(client.realtorId)
+      if (userId) recipientIds.add(userId)
+    }
+    const adminIds = await notificationRepository.findUserIdsWithPermission("client.view.all")
+    adminIds.forEach((id) => recipientIds.add(id))
+
+    await Promise.all(
+      [...recipientIds].map((userId) =>
+        notificationRepository.createNotification({
+          userId,
+          title: "Cadastro preenchido",
+          message: `${client.name} preencheu os próprios dados pelo link.`,
+        })
+      )
+    )
+  } catch (error) {
+    console.error("notifyClientSelfUpdate falhou", error)
+  }
+}

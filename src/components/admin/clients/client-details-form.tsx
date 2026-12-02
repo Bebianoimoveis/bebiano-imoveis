@@ -23,6 +23,7 @@ import { updateClient } from "@/modules/client/actions"
 import type { AdminClientDetail as ClientDetail } from "@/modules/client/actions"
 import type { ClientStatus, ClientType } from "@/generated/prisma/client"
 import { actionErrorMessage } from "@/lib/action-error"
+import { CLIENT_MARITAL_STATUS_OPTIONS } from "@/modules/client/marital-status"
 
 type RealtorOption = { id: string; user: { name: string } }
 type CityOption = { id: string; name: string; state: string }
@@ -30,7 +31,7 @@ type CityOption = { id: string; name: string; state: string }
 const UNASSIGNED = "__unassigned__"
 const NO_CITY = "__no_city__"
 
-const MARITAL_STATUS_OPTIONS = ["Solteiro(a)", "Casado(a)", "Divorciado(a)", "Viúvo(a)", "União estável"]
+const MARITAL_STATUS_OPTIONS = CLIENT_MARITAL_STATUS_OPTIONS
 
 export function ClientDetailsForm({
   client,

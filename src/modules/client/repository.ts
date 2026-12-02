@@ -215,3 +215,16 @@ export async function upsertClientPreference(
     include: { propertyType: true, city: true, neighborhood: true },
   })
 }
+
+// Formulário que o próprio cliente preenche pelo link (ver
+// client/self-form-actions.ts): só o mínimo pra montar a página.
+export async function findClientForSelfForm(id: string) {
+  return prisma.client.findFirst({
+    where: { id, deletedAt: null },
+    select: { id: true, name: true, realtorId: true },
+  })
+}
+
+export async function updateClientSelfData(id: string, data: Prisma.ClientUpdateInput) {
+  return prisma.client.update({ where: { id }, data: { ...data, lastInteractionAt: new Date() }, select: { id: true } })
+}

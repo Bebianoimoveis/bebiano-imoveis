@@ -27,6 +27,7 @@ import { ClientAvatar } from "@/components/admin/clients/client-avatar"
 import { ClientStatusBadge } from "@/components/admin/clients/client-status-badge"
 import { ClientTypeBadge } from "@/components/admin/clients/client-type-badge"
 import { ClientDetailsForm } from "@/components/admin/clients/client-details-form"
+import { ClientSelfFormButton } from "@/components/admin/clients/client-self-form-button"
 import { ClientPreferenceForm } from "@/components/admin/clients/client-preference-form"
 import { ClientTimeline } from "@/components/admin/clients/client-timeline"
 import { ClientInteractionForm } from "@/components/admin/clients/client-interaction-form"
@@ -225,6 +226,7 @@ export function ClientDetailPanel({
 
             <div className="flex-1 overflow-y-auto p-5">
               <TabsContent value="geral">
+                <ClientSelfFormButton client={client} />
                 <ClientDetailsForm
                   client={client}
                   realtors={realtors}

@@ -89,12 +89,14 @@ type UpsertLeadByPhoneInput = {
 
 // Compara só os dígitos e sem o 55 (ver lib/phone.ts): o cadastro manual
 // guarda "(11) 99999-0000" e o site pode mandar "5511999990000".
+// Lead que já virou cliente fica de fora: ele não aparece mais na Central
+// de Leads, então juntar o contato novo nele fazia a mensagem sumir.
 const PHONE_DIGITS = Prisma.sql`regexp_replace(regexp_replace("phone", '[^0-9]', '', 'g'), '^55([0-9]{10,11})$', '\\1')`
 
 async function findLeadIdsByPhone(tx: TransactionClient, digits: string): Promise<string[]> {
   const rows = await tx.$queryRaw<{ id: string }[]>`
     SELECT "id" FROM "Lead"
-    WHERE "deletedAt" IS NULL AND ${PHONE_DIGITS} = ${digits}
+    WHERE "deletedAt" IS NULL AND "clientId" IS NULL AND ${PHONE_DIGITS} = ${digits}
     ORDER BY "createdAt" DESC LIMIT 1`
   return rows.map((row) => row.id)
 }
