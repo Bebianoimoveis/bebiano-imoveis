@@ -3,6 +3,7 @@ import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 
 import { authConfig } from "@/lib/auth.config"
+import { PRODUCTION_SITE_URL } from "@/config/site"
 
 const { auth } = NextAuth(authConfig)
 
@@ -25,7 +26,21 @@ const { auth } = NextAuth(authConfig)
 // referral), o retorno booleano desse callback deixa de bloquear rota
 // nenhuma — só um `Response` explícito (redirect) é respeitado. Por isso
 // os redirects abaixo são construídos manualmente.
+// Endereços da Vercel de produção: quem chegar por eles vai pro domínio
+// oficial (mesmo caminho). Os de pré-visualização (outros *.vercel.app)
+// continuam funcionando normalmente.
+const VERCEL_PRODUCTION_HOSTS = new Set([
+  "bebiano-imoveis-bebiano-imoveis.vercel.app",
+  "bebiano-imoveis.vercel.app",
+])
+
 export default auth((req) => {
+  const host = req.headers.get("host")?.toLowerCase() ?? ""
+  if (VERCEL_PRODUCTION_HOSTS.has(host)) {
+    const target = new URL(req.nextUrl.pathname + req.nextUrl.search, PRODUCTION_SITE_URL)
+    return NextResponse.redirect(target, 308)
+  }
+
   const { pathname } = req.nextUrl
   const isLoggedIn = !!req.auth?.user
   const isOnLoginPage = pathname === "/admin/login"

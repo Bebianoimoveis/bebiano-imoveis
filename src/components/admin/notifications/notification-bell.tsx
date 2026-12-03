@@ -1,8 +1,8 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { useRouter } from "next/navigation"
-import { Bell, CalendarClock, CircleDollarSign, UserPlus, Building2, X } from "lucide-react"
+import { Bell, CalendarClock, CircleDollarSign, UserPlus, Building2, X, Volume2, VolumeX } from "lucide-react"
 
 import {
   DropdownMenu,
@@ -17,13 +17,40 @@ import {
   deleteNotification,
   deleteAllNotifications,
   markNotificationRead,
+  getNotificationPulse,
   type NotificationView,
 } from "@/modules/notification/actions"
+import { installNotificationSoundUnlock, playNotificationSound } from "@/lib/notification-sound"
 
 // Busca de novo toda vez que o menu abre + a cada 2min em segundo plano,
 // pra contagem no sino não ficar visivelmente desatualizada sem precisar
 // de WebSocket/polling agressivo pra um painel administrativo pequeno.
 const POLL_INTERVAL_MS = 120_000
+
+// Checagem leve de aviso novo: quando chega um, toca o som e recarrega.
+const PULSE_INTERVAL_MS = 20_000
+
+// Som ligado/desligado fica salvo no navegador de cada pessoa.
+const SOUND_KEY = "bebiano:notification-sound"
+const SOUND_EVENT = "bebiano:notification-sound-change"
+
+function subscribeSound(callback: () => void) {
+  window.addEventListener(SOUND_EVENT, callback)
+  window.addEventListener("storage", callback)
+  return () => {
+    window.removeEventListener(SOUND_EVENT, callback)
+    window.removeEventListener("storage", callback)
+  }
+}
+
+function readSoundOn() {
+  return window.localStorage.getItem(SOUND_KEY) !== "off"
+}
+
+function setSoundOn(on: boolean) {
+  window.localStorage.setItem(SOUND_KEY, on ? "on" : "off")
+  window.dispatchEvent(new Event(SOUND_EVENT))
+}
 
 function iconFor(notification: NotificationView) {
   if (notification.id.startsWith("appointment:")) return CalendarClock
@@ -59,6 +86,39 @@ export function NotificationBell() {
   useEffect(() => {
     if (open) refresh()
   }, [open, refresh])
+
+  const soundOn = useSyncExternalStore(subscribeSound, readSoundOn, () => true)
+  const soundOnRef = useRef(soundOn)
+  useEffect(() => {
+    soundOnRef.current = soundOn
+  }, [soundOn])
+
+  // Compara o horário do aviso mais recente: só toca quando chega um mais
+  // novo do que o último visto (excluir um aviso não faz tocar).
+  const latestSeenAt = useRef<number | null>(null)
+  useEffect(() => {
+    installNotificationSoundUnlock()
+    function check() {
+      getNotificationPulse()
+        .then(({ latestAt }) => {
+          const previous = latestSeenAt.current
+          if (previous === null || latestAt > previous) latestSeenAt.current = latestAt
+          if (previous === null || latestAt <= previous) return
+          refresh()
+          if (soundOnRef.current) playNotificationSound()
+        })
+        .catch(() => {})
+    }
+    check()
+    const interval = setInterval(check, PULSE_INTERVAL_MS)
+    return () => clearInterval(interval)
+  }, [refresh])
+
+  function toggleSound() {
+    const next = !soundOn
+    setSoundOn(next)
+    if (next) playNotificationSound()
+  }
 
   const unreadCount = notifications.filter((n) => !n.read).length
 
@@ -111,16 +171,25 @@ export function NotificationBell() {
           ) : null}
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-80">
+      <DropdownMenuContent align="end" className="w-[min(22rem,calc(100vw-1rem))]">
         <div className="flex items-center justify-between px-1">
           <DropdownMenuLabel className="px-0">Notificações</DropdownMenuLabel>
           <div className="flex items-center">
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-label={soundOn ? "Desligar o som das notificações" : "Ligar o som das notificações"}
+              title={soundOn ? "Som ligado (clique para desligar)" : "Som desligado (clique para ligar)"}
+              className="flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground"
+            >
+              {soundOn ? <Volume2 className="size-3.5" /> : <VolumeX className="size-3.5" />}
+            </button>
             {notifications.some((n) => n.kind === "event" && !n.read) ? (
               <button
                 type="button"
                 onClick={handleMarkAllRead}
                 disabled={loading}
-                className="px-2 py-1 text-xs text-primary hover:underline disabled:opacity-50"
+                className="px-2 py-1 text-xs whitespace-nowrap text-primary hover:underline disabled:opacity-50"
               >
                 Marcar como lidas
               </button>
@@ -130,7 +199,7 @@ export function NotificationBell() {
                 type="button"
                 onClick={handleDeleteAll}
                 disabled={loading}
-                className="px-2 py-1 text-xs text-muted-foreground hover:text-destructive hover:underline disabled:opacity-50"
+                className="px-2 py-1 text-xs whitespace-nowrap text-muted-foreground hover:text-destructive hover:underline disabled:opacity-50"
               >
                 Limpar todas
               </button>

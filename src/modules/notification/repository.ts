@@ -133,3 +133,12 @@ export function deleteNotification(id: string, userId: string) {
 export function deleteAllNotifications(userId: string) {
   return prisma.notification.deleteMany({ where: { userId } })
 }
+
+// Checagem leve do sino (a cada poucos segundos): só o aviso mais recente.
+export function findLatestNotification(userId: string) {
+  return prisma.notification.findFirst({
+    where: { userId },
+    orderBy: { createdAt: "desc" },
+    select: { id: true, createdAt: true },
+  })
+}

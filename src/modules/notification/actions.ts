@@ -169,3 +169,11 @@ export async function deleteAllNotifications() {
   const session = await requireSession()
   await notificationRepository.deleteAllNotifications(session.user.id)
 }
+
+// Usado pelo sino pra saber, sem montar a lista toda, se chegou aviso
+// novo (aí ele toca o som e recarrega a lista).
+export async function getNotificationPulse(): Promise<{ latestAt: number }> {
+  const session = await requireSession()
+  const latest = await notificationRepository.findLatestNotification(session.user.id)
+  return { latestAt: latest?.createdAt.getTime() ?? 0 }
+}
