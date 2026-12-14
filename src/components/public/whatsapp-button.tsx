@@ -2,16 +2,16 @@
 
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon"
 import { useAttributedWhatsapp } from "@/hooks/use-attributed-whatsapp"
+import { whatsappNumber } from "@/lib/phone"
 
 export function WhatsAppButton() {
   const { phone, realtorName } = useAttributedWhatsapp()
   if (!phone) return null
 
-  const digits = phone.replace(/\D/g, "")
   const greeting = realtorName
     ? `Olá ${realtorName}! Vim pelo site da Bebiano Imóveis e gostaria de mais informações.`
     : "Olá! Vim pelo site da Bebiano Imóveis e gostaria de mais informações."
-  const href = `https://wa.me/${digits}?text=${encodeURIComponent(greeting)}`
+  const href = `https://wa.me/${whatsappNumber(phone)}?text=${encodeURIComponent(greeting)}`
 
   return (
     // No mobile fica mais alta que a barra de navegação fixa (que já tem

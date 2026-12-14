@@ -31,6 +31,7 @@ import { findPropertyByCode } from "@/modules/property/actions"
 import type { AppointmentListItem } from "@/modules/appointment/repository"
 import type { AppointmentType } from "@/generated/prisma/client"
 import { actionErrorMessage } from "@/lib/action-error"
+import { whatsappNumber } from "@/lib/phone"
 
 type RealtorOption = { id: string; user: { name: string } }
 type LinkedItem = { id: string; label: string }
@@ -312,8 +313,7 @@ export function AppointmentFormSheet({
   function handleSendWhatsApp() {
     if (!pendingWhatsApp) return
     const message = buildWhatsAppMessage(pendingWhatsApp.name, pendingWhatsApp.type, pendingWhatsApp.scheduledAt)
-    const digits = pendingWhatsApp.phone.replace(/\D/g, "")
-    window.open(`https://wa.me/${digits}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer")
+    window.open(`https://wa.me/${whatsappNumber(pendingWhatsApp.phone)}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer")
     setPendingWhatsApp(null)
     onOpenChange(false)
   }
