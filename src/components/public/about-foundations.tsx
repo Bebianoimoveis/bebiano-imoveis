@@ -1,4 +1,4 @@
-import { Briefcase, Church, Flag, Heart, Quote, Sun, Users, type LucideIcon } from "lucide-react"
+import { Flag, Quote, Sun, Users } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
@@ -9,8 +9,6 @@ import { AutoCarousel } from "@/components/public/auto-carousel"
 import { MOBILE_CAROUSEL, MOBILE_CAROUSEL_ITEM } from "@/components/public/mobile-carousel"
 
 const PURPOSE_ICONS = [Flag, Sun, Users]
-// Deus, Família, Trabalho
-const PRIORITY_ICONS = [Church, Heart, Briefcase]
 
 // Lamparina acesa atrás do versículo ("vocês são a luz do mundo... uma
 // lamparina"); família de mãos dadas atrás da regra de vida e das
@@ -59,41 +57,14 @@ export const DEFAULT_FOUNDATIONS = {
 
 export type AboutFoundationsContent = typeof DEFAULT_FOUNDATIONS
 
-// Prioridades e Propósito usam o mesmo card, pra ficarem padronizados
-function FoundationCards({ items }: { items: { title: string; text: string; icon: LucideIcon }[] }) {
-  return (
-    <AutoCarousel>
-      <StaggerGroup className={cn(MOBILE_CAROUSEL, "sm:grid-cols-3")}>
-        {items.map((item) => (
-          <StaggerItem
-            key={item.title}
-            className={cn(
-              CARD_CLASS,
-              MOBILE_CAROUSEL_ITEM,
-              "space-y-2 p-4 text-center transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30 sm:space-y-3 sm:p-6"
-            )}
-          >
-            <div className="mx-auto flex size-9 items-center justify-center rounded-full bg-primary/15 sm:size-11">
-              <item.icon className="size-4 text-gold sm:size-5" strokeWidth={1.5} />
-            </div>
-            <p className="font-heading text-lg font-semibold text-balance sm:text-xl">{item.title}</p>
-            <p className="text-sm leading-relaxed text-white/75">{item.text}</p>
-          </StaggerItem>
-        ))}
-      </StaggerGroup>
-    </AutoCarousel>
-  )
-}
-
 export function AboutFoundations({
   content = DEFAULT_FOUNDATIONS,
 }: {
   content?: AboutFoundationsContent
 }) {
   const PRIORIDADES = content.priorities.map((label, index) => ({
-    title: label,
-    text: `${index + 1}º lugar`,
-    icon: PRIORITY_ICONS[index] ?? PRIORITY_ICONS[0],
+    order: `${index + 1}º lugar`,
+    label,
   }))
   const PROPOSITO = content.purpose.map((item, index) => ({
     ...item,
@@ -142,15 +113,21 @@ export function AboutFoundations({
             </Reveal>
           </div>
 
-          <Reveal className="mb-6 text-center sm:mb-8">
+          <Reveal className="mx-auto mb-7 max-w-3xl text-center sm:mb-14">
             <h3 className={TITLE_CLASS}>
               Seguimos uma Lista de <AccentWord>Prioridades</AccentWord>
             </h3>
+            <div className="mt-4 space-y-3 sm:mt-6 sm:space-y-4">
+              {PRIORIDADES.map((item) => (
+                <div key={item.label} className="flex items-center justify-center gap-3">
+                  <span className="rounded-full bg-gold/15 px-4 py-1.5 text-sm font-semibold text-gold-dark sm:text-base">
+                    {item.order}
+                  </span>
+                  <span className="font-heading text-xl font-semibold sm:text-2xl">{item.label}</span>
+                </div>
+              ))}
+            </div>
           </Reveal>
-
-          <div className="mb-7 sm:mb-14">
-            <FoundationCards items={PRIORIDADES} />
-          </div>
 
           <Reveal className="mb-6 text-center sm:mb-8">
             <h3 className={TITLE_CLASS}>
@@ -158,7 +135,26 @@ export function AboutFoundations({
             </h3>
           </Reveal>
 
-          <FoundationCards items={PROPOSITO} />
+          <AutoCarousel>
+            <StaggerGroup className={cn(MOBILE_CAROUSEL, "sm:grid-cols-3")}>
+              {PROPOSITO.map((item) => (
+                <StaggerItem
+                  key={item.title}
+                  className={cn(
+                    CARD_CLASS,
+                    MOBILE_CAROUSEL_ITEM,
+                    "space-y-2 p-4 text-center sm:space-y-3 sm:p-6 transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30"
+                  )}
+                >
+                  <div className="mx-auto flex size-9 items-center sm:size-11 justify-center rounded-full bg-primary/15">
+                    <item.icon className="size-4 text-gold sm:size-5" strokeWidth={1.5} />
+                  </div>
+                  <p className="font-heading text-lg font-semibold text-balance sm:text-xl">{item.title}</p>
+                  <p className="text-sm leading-relaxed text-white/75">{item.text}</p>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+          </AutoCarousel>
         </div>
       </SectionBackdrop>
     </>
