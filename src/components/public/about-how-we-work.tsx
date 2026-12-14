@@ -46,12 +46,12 @@ export function AboutHowWeWork({ steps = DEFAULT_HOW_WE_WORK }: { steps?: AboutH
   return (
     <SectionBackdrop imageUrl="/images/about/how-we-work.jpg"
       mobilePositionClassName="object-[68%_40%] sm:object-center">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-20">
       <Reveal className="mb-6 text-center sm:mb-14">
-        <p className="text-sm font-medium tracking-widest text-gold-dark uppercase">
+        <p className="text-xs font-medium tracking-widest text-gold-dark uppercase sm:text-sm">
           Do primeiro contato às chaves na mão
         </p>
-        <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight">
+        <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
           Como <AccentWord>trabalhamos</AccentWord>
         </h2>
       </Reveal>
@@ -66,11 +66,11 @@ export function AboutHowWeWork({ steps = DEFAULT_HOW_WE_WORK }: { steps?: AboutH
               key={step.title}
               className={cn(
                 MOBILE_CAROUSEL_ITEM,
-                "relative flex flex-col items-center gap-3 rounded-[20px] border border-border/60 bg-card p-5 text-center sm:items-start sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-left"
+                "relative flex flex-col items-center gap-2 rounded-[20px] border border-border/60 bg-card p-4 text-center sm:items-start sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-left"
               )}
             >
-              <div className="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-full bg-card ring-1 ring-gold/40">
-                <step.icon className="size-6 text-gold" strokeWidth={1.5} />
+              <div className="relative z-10 flex size-10 shrink-0 sm:size-14 items-center justify-center rounded-full bg-card ring-1 ring-gold/40">
+                <step.icon className="size-5 text-gold sm:size-6" strokeWidth={1.5} />
               </div>
               <p className="text-xs font-medium tracking-widest text-gold-dark uppercase">
                 Passo {index + 1}

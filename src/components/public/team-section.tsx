@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { Reveal } from "@/components/motion/reveal"
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
 import { AccentWord } from "@/components/public/accent-word"
@@ -12,7 +13,7 @@ import { listPublicRealtors } from "@/modules/realtor/actions"
 // sem limite conforme a equipe aumenta — o resto fica em /corretores.
 const MAX_VISIBLE = 8
 
-export async function TeamSection() {
+export async function TeamSection({ compact = false }: { compact?: boolean }) {
   const realtors = await listPublicRealtors()
   if (realtors.length === 0) return null
 
@@ -20,12 +21,12 @@ export async function TeamSection() {
   const hasMore = realtors.length > MAX_VISIBLE
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20">
-      <Reveal className="mb-8 sm:mb-6">
-        <p className="text-sm font-medium tracking-widest text-gold-dark uppercase">
+    <section className={cn("mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20", compact && "py-7")}>
+      <Reveal className={cn("mb-8 sm:mb-6", compact && "mb-5")}>
+        <p className={cn("text-sm font-medium tracking-widest text-gold-dark uppercase", compact && "text-xs sm:text-sm")}>
           Quem cuida de você
         </p>
-        <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight">
+        <h2 className={cn("font-heading mt-2 text-3xl font-semibold tracking-tight", compact && "text-2xl sm:text-3xl")}>
           Nossa <AccentWord>equipe</AccentWord>
         </h2>
       </Reveal>

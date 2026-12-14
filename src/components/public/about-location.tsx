@@ -11,17 +11,17 @@ export async function AboutLocation() {
   const { phone, businessHours } = await getPublicContactInfo()
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20">
+    <section className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-20">
       <Reveal className="mb-6 sm:mb-12">
-        <p className="text-sm font-medium tracking-widest text-gold-dark uppercase">
+        <p className="text-xs font-medium tracking-widest text-gold-dark uppercase sm:text-sm">
           Venha nos visitar
         </p>
-        <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight">
+        <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
           <AccentWord>Localização</AccentWord>
         </h2>
       </Reveal>
 
-      <Reveal className="flex flex-col gap-5">
+      <Reveal className="flex flex-col gap-4 sm:gap-5">
         <div className="flex items-start gap-3">
           <MapPin className="mt-0.5 size-5 shrink-0 text-gold" strokeWidth={1.5} />
           <p className="text-sm text-muted-foreground">

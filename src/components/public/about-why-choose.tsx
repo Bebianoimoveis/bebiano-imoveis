@@ -38,12 +38,12 @@ export function AboutWhyChoose({ reasons = DEFAULT_WHY_CHOOSE }: { reasons?: Abo
 
   return (
     <SectionBackdrop imageUrl="/images/about/why-choose.jpg">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-20">
       <Reveal className="mb-6 text-center sm:mb-12">
-        <p className="text-sm font-medium tracking-widest text-gold-dark uppercase">
+        <p className="text-xs font-medium tracking-widest text-gold-dark uppercase sm:text-sm">
           Sua confiança, nossa responsabilidade
         </p>
-        <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight">
+        <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
           Por que escolher a <AccentWord>Bebiano</AccentWord>
         </h2>
       </Reveal>
@@ -53,10 +53,10 @@ export function AboutWhyChoose({ reasons = DEFAULT_WHY_CHOOSE }: { reasons?: Abo
           {REASONS.map((reason) => (
             <StaggerItem
               key={reason.title}
-              className={cn(MOBILE_CAROUSEL_ITEM, "flex items-start gap-4 rounded-[20px] border border-white/10 bg-card/80 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30")}
+              className={cn(MOBILE_CAROUSEL_ITEM, "flex items-start gap-3 rounded-[20px] border border-white/10 bg-card/80 p-4 backdrop-blur-sm sm:gap-4 sm:p-6 transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30")}
             >
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/15">
-                <reason.icon className="size-5 text-gold" strokeWidth={1.5} />
+              <div className="flex size-9 shrink-0 sm:size-11 items-center justify-center rounded-full bg-primary/15">
+                <reason.icon className="size-4 text-gold sm:size-5" strokeWidth={1.5} />
               </div>
               <div>
                 <p className="font-medium text-foreground">{reason.title}</p>

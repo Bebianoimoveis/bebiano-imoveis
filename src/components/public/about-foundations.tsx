@@ -19,7 +19,7 @@ const LIFE_BACKGROUND = "/images/about/foundations-life.jpg"
 // Mesmo tamanho dos títulos de seção do resto da página, a pedido da
 // cliente — antes os subtítulos (Regra de Vida, Placa Invisível,
 // Prioridades, Propósito) eram bem menores e alinhados à esquerda.
-const TITLE_CLASS = "font-heading text-3xl font-semibold tracking-tight text-balance"
+const TITLE_CLASS = "font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
 const CARD_CLASS = "rounded-[20px] border border-white/10 bg-card/75 backdrop-blur-sm"
 
 // Conteúdo institucional/de fé passado pela cliente (versículo-base,
@@ -74,9 +74,9 @@ export function AboutFoundations({
   return (
     <>
       <SectionBackdrop imageUrl={VERSE_BACKGROUND}>
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-20">
           <Reveal className="mb-6 text-center sm:mb-12">
-            <p className="text-sm font-medium tracking-widest text-gold-dark uppercase">
+            <p className="text-xs font-medium tracking-widest text-gold-dark uppercase sm:text-sm">
               Nascemos através de uma palavra
             </p>
             <h2 className={cn(TITLE_CLASS, "mt-2")}>
@@ -84,7 +84,7 @@ export function AboutFoundations({
             </h2>
           </Reveal>
 
-          <Reveal className={cn(CARD_CLASS, "mx-auto max-w-3xl p-6 text-center sm:p-8")}>
+          <Reveal className={cn(CARD_CLASS, "mx-auto max-w-3xl p-4 text-center sm:p-8")}>
             <Quote className="mx-auto mb-3 size-6 text-gold" strokeWidth={1.5} />
             <p className="font-heading text-sm font-semibold text-gold-dark">{content.verseRef}</p>
             <p className="mt-3 text-sm leading-relaxed text-white/80 italic sm:text-base">
@@ -95,16 +95,16 @@ export function AboutFoundations({
       </SectionBackdrop>
 
       <SectionBackdrop imageUrl={LIFE_BACKGROUND}>
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20">
-          <div className="mb-10 grid gap-5 sm:mb-14 sm:grid-cols-2">
-            <Reveal className={cn(CARD_CLASS, "p-6 text-center sm:p-8")}>
+        <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-20">
+          <div className="mb-6 grid gap-3 sm:mb-14 sm:gap-5 sm:grid-cols-2">
+            <Reveal className={cn(CARD_CLASS, "p-4 text-center sm:p-8")}>
               <h3 className={TITLE_CLASS}>
                 Temos uma Regra de <AccentWord>Vida</AccentWord>
               </h3>
               <p className="mt-4 text-sm leading-relaxed text-white/80 italic sm:text-base">{content.ruleText}</p>
               <p className="mt-3 text-xs font-medium text-gold-dark">{content.ruleRef}</p>
             </Reveal>
-            <Reveal delay={0.1} className={cn(CARD_CLASS, "p-6 text-center sm:p-8")}>
+            <Reveal delay={0.1} className={cn(CARD_CLASS, "p-4 text-center sm:p-8")}>
               <h3 className={TITLE_CLASS}>
                 A Placa <AccentWord>Invisível</AccentWord>
               </h3>
@@ -113,17 +113,17 @@ export function AboutFoundations({
             </Reveal>
           </div>
 
-          <Reveal className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
+          <Reveal className="mx-auto mb-7 max-w-3xl text-center sm:mb-14">
             <h3 className={TITLE_CLASS}>
               Seguimos uma Lista de <AccentWord>Prioridades</AccentWord>
             </h3>
-            <div className="mt-6 space-y-2.5">
+            <div className="mt-4 space-y-2 sm:mt-6 sm:space-y-2.5">
               {PRIORIDADES.map((item) => (
                 <div key={item.label} className="flex items-center justify-center gap-3">
                   <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold text-gold-dark">
                     {item.order}
                   </span>
-                  <span className="text-base font-medium">{item.label}</span>
+                  <span className="text-sm font-medium sm:text-base">{item.label}</span>
                 </div>
               ))}
             </div>
@@ -143,13 +143,13 @@ export function AboutFoundations({
                   className={cn(
                     CARD_CLASS,
                     MOBILE_CAROUSEL_ITEM,
-                    "space-y-3 p-6 text-center transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30"
+                    "space-y-2 p-4 text-center sm:space-y-3 sm:p-6 transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30"
                   )}
                 >
-                  <div className="mx-auto flex size-11 items-center justify-center rounded-full bg-primary/15">
-                    <item.icon className="size-5 text-gold" strokeWidth={1.5} />
+                  <div className="mx-auto flex size-9 items-center sm:size-11 justify-center rounded-full bg-primary/15">
+                    <item.icon className="size-4 text-gold sm:size-5" strokeWidth={1.5} />
                   </div>
-                  <p className="font-heading text-xl font-semibold text-balance">{item.title}</p>
+                  <p className="font-heading text-lg font-semibold text-balance sm:text-xl">{item.title}</p>
                   <p className="text-sm leading-relaxed text-white/75">{item.text}</p>
                 </StaggerItem>
               ))}

@@ -19,7 +19,7 @@ export type AboutStat = { value: number; suffix: string; label: string }
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLParagraphElement>(null)
-  const inView = useInView(ref, { once: true, margin: "-80px" })
+  const inView = useInView(ref, { once: true, margin: "0px 0px -80px 0px" })
   const [display, setDisplay] = useState(0)
 
   useEffect(() => {
@@ -42,7 +42,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   }, [inView, value])
 
   return (
-    <p ref={ref} className="font-heading text-4xl font-semibold tracking-tight text-gold sm:text-5xl">
+    <p ref={ref} className="font-heading text-2xl font-semibold tracking-tight text-gold sm:text-5xl">
       {display.toLocaleString("pt-BR")}
       {suffix}
     </p>
@@ -52,23 +52,23 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 export function AboutStats({ stats = DEFAULT_STATS }: { stats?: AboutStat[] }) {
   return (
     <section className="border-t border-b border-border/60 bg-secondary/30">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-20">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-10 text-center sm:mb-14"
+          className="mb-6 text-center sm:mb-14"
         >
-          <p className="text-sm font-medium tracking-widest text-gold-dark uppercase">
+          <p className="text-xs font-medium tracking-widest text-gold-dark uppercase sm:text-sm">
             Números que contam nossa história
           </p>
-          <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight">
+          <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
             Resultados em <AccentWord>números</AccentWord>
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8">
+        <div className="grid grid-cols-3 gap-3 sm:gap-8">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center gap-1.5 text-center">
               <Counter value={stat.value} suffix={stat.suffix} />

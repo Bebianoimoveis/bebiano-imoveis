@@ -15,12 +15,12 @@ export async function AboutTestimonials() {
 
   return (
     <section className="border-t border-border/60 bg-secondary/30">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20">
-        <Reveal className="mb-8 sm:mb-6">
-          <p className="text-sm font-medium tracking-widest text-gold-dark uppercase">
+      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-20">
+        <Reveal className="mb-5 sm:mb-6">
+          <p className="text-xs font-medium tracking-widest text-gold-dark uppercase sm:text-sm">
             Quem já viveu a experiência
           </p>
-          <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight">
+          <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
             <AccentWord>Depoimentos</AccentWord>
           </h2>
         </Reveal>
@@ -29,9 +29,9 @@ export async function AboutTestimonials() {
           {testimonials.map((testimonial) => (
             <StaggerItem
               key={testimonial.id}
-              className="w-[85vw] shrink-0 snap-start sm:w-[380px]"
+              className="w-[75vw] shrink-0 snap-start sm:w-[380px]"
             >
-              <div className="flex h-full flex-col gap-4 rounded-2xl bg-card p-6 ring-1 ring-border/60">
+              <div className="flex h-full flex-col gap-3 rounded-2xl bg-card p-4 sm:gap-4 sm:p-6 ring-1 ring-border/60">
                 <div className="flex items-center gap-1">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star

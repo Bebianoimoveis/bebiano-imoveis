@@ -12,11 +12,11 @@ export async function AboutFinalCta() {
   const whatsapp = await getPublicWhatsapp()
   return (
     <SectionBackdrop imageUrl="/images/about/final-cta.jpg" className="border-t border-border/60 text-primary-foreground">
-      <Reveal className="relative mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-20 text-center sm:px-6 sm:py-24">
-        <h2 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      <Reveal className="relative mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-12 text-center sm:gap-4 sm:px-6 sm:py-24">
+        <h2 className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-4xl">
           Vamos encontrar o imóvel ideal para você?
         </h2>
-        <p className="max-w-xl text-primary-foreground/80">
+        <p className="max-w-xl text-sm text-primary-foreground/80 sm:text-base">
           Fale com os nossos especialistas, receba um atendimento
           personalizado, rápido, transparente e humanizado.
         </p>

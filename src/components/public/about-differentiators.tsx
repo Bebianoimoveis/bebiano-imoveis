@@ -49,12 +49,12 @@ export function AboutDifferentiators({
       className="border-t border-border/60"
       mobilePositionClassName="object-[65%_50%] sm:object-center"
     >
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-20">
         <Reveal className="mb-6 sm:mb-12">
-          <p className="text-sm font-medium tracking-widest text-gold-dark uppercase">
+          <p className="text-xs font-medium tracking-widest text-gold-dark uppercase sm:text-sm">
             O que nos diferencia
           </p>
-          <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight">
+          <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
             Nosso <AccentWord>Diferencial</AccentWord>
           </h2>
         </Reveal>
@@ -64,10 +64,10 @@ export function AboutDifferentiators({
             {DIFERENCIAIS.map((item) => (
               <StaggerItem
                 key={item.title}
-              className={cn(MOBILE_CAROUSEL_ITEM, "space-y-3 rounded-[20px] border border-white/10 bg-card/80 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30")}
+              className={cn(MOBILE_CAROUSEL_ITEM, "space-y-2 rounded-[20px] border border-white/10 bg-card/80 p-4 backdrop-blur-sm sm:space-y-3 sm:p-6 transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30")}
               >
-                <div className="flex size-11 items-center justify-center rounded-full bg-primary/15">
-                  <item.icon className="size-5 text-gold" strokeWidth={1.5} />
+                <div className="flex size-9 items-center sm:size-11 justify-center rounded-full bg-primary/15">
+                  <item.icon className="size-4 text-gold sm:size-5" strokeWidth={1.5} />
                 </div>
                 <p className="font-medium text-foreground">{item.title}</p>
                 <p className="text-sm leading-relaxed text-muted-foreground">{item.text}</p>

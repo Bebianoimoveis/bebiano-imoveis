@@ -4,6 +4,6 @@
 // partir de `sm` volta a ser grade normal; quem usa adiciona as colunas
 // (ex: "sm:grid-cols-2 lg:grid-cols-4").
 export const MOBILE_CAROUSEL =
-  "-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0"
+  "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0"
 
-export const MOBILE_CAROUSEL_ITEM = "w-[82%] shrink-0 snap-center sm:w-auto"
+export const MOBILE_CAROUSEL_ITEM = "w-[76%] shrink-0 snap-center sm:w-auto"

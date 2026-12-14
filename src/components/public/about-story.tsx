@@ -37,21 +37,21 @@ export function AboutStory({
 }) {
   return (
     <SectionBackdrop imageUrl={BACKGROUND} mobilePositionClassName="object-[60%_50%] sm:object-center">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto grid max-w-6xl items-center gap-5 px-4 sm:gap-8 py-7 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-16">
         <Reveal className="order-2 lg:order-1">
-          <p className="text-sm font-medium tracking-widest text-gold-dark uppercase">
+          <p className="text-xs font-medium tracking-widest text-gold-dark uppercase sm:text-sm">
             Nome e logo
           </p>
-          <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight text-balance">
+          <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight sm:text-3xl text-balance">
             Bebiano significa <AccentWord>Candeeiro</AccentWord>
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-white/80 sm:text-lg">
+          <p className="mt-3 text-sm leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
             {resolveStoryText(aboutText)}
           </p>
         </Reveal>
 
         <Reveal delay={0.1} className="order-1 lg:order-2">
-          <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-full ring-1 ring-border/60">
+          <div className="relative mx-auto aspect-square w-full max-w-52 overflow-hidden sm:max-w-sm rounded-full ring-1 ring-border/60">
             <Image
               src={imageUrl}
               alt="Bebiano Imóveis"

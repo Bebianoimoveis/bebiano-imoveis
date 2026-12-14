@@ -94,7 +94,7 @@ export default async function AboutPage() {
       <AboutDifferentiators items={(sections.differentiators as AboutDifferentiatorItem[] | null) ?? undefined} />
 
       {/* 6. Nossa Equipe (componente reutilizado, já lida com estado vazio) */}
-      <TeamSection />
+      <TeamSection compact />
 
       {/* 7. Como Trabalhamos */}
       <AboutHowWeWork steps={(sections.howWeWork as AboutHowWeWorkStep[] | null) ?? undefined} />

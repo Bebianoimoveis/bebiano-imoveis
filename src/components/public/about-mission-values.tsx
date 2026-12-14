@@ -39,12 +39,12 @@ export function AboutMissionValues({
 
   return (
     <SectionBackdrop imageUrl={BACKGROUND}>
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-20">
       <Reveal className="mb-6 text-center sm:mb-12">
-        <p className="text-sm font-medium tracking-widest text-gold-dark uppercase">
+        <p className="text-xs font-medium tracking-widest text-gold-dark uppercase sm:text-sm">
           O que nos move
         </p>
-        <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight">
+        <h2 className="font-heading mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
           Missão, Visão, Valores e <AccentWord>Propósito</AccentWord>
         </h2>
       </Reveal>
@@ -54,12 +54,12 @@ export function AboutMissionValues({
           {CARDS.map((card) => (
             <StaggerItem
               key={card.title}
-              className={cn(MOBILE_CAROUSEL_ITEM, "group flex flex-col items-center gap-4 rounded-[20px] border border-white/10 bg-card/75 p-8 text-center backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/30 hover:ring-1 hover:ring-gold/30")}
+              className={cn(MOBILE_CAROUSEL_ITEM, "group flex flex-col items-center gap-2 rounded-[20px] border border-white/10 bg-card/75 p-5 text-center sm:gap-4 sm:p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/30 hover:ring-1 hover:ring-gold/30")}
             >
-              <div className="flex size-14 items-center justify-center rounded-full bg-primary/15 transition-transform duration-500 group-hover:scale-110">
-                <card.icon className="size-6 text-gold" strokeWidth={1.5} />
+              <div className="flex size-10 items-center sm:size-14 justify-center rounded-full bg-primary/15 transition-transform duration-500 group-hover:scale-110">
+                <card.icon className="size-5 text-gold sm:size-6" strokeWidth={1.5} />
               </div>
-              <h3 className="font-heading text-3xl font-semibold tracking-tight">{card.title}</h3>
+              <h3 className="font-heading text-xl font-semibold tracking-tight sm:text-3xl">{card.title}</h3>
               <p className="text-sm leading-relaxed text-white/75">{card.text}</p>
             </StaggerItem>
           ))}

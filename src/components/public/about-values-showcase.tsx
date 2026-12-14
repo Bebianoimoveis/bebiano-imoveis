@@ -29,12 +29,12 @@ export function AboutValuesShowcase({ values = DEFAULT_VALUES }: { values?: Abou
 
   return (
     <section className="border-t border-border/60 bg-secondary/30">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-20">
         <Reveal className="mb-6 text-center sm:mb-14">
-          <p className="text-sm font-medium tracking-widest text-gold-dark uppercase">
+          <p className="text-xs font-medium tracking-widest text-gold-dark uppercase sm:text-sm">
             O que carregamos em cada negociação
           </p>
-          <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight">
+          <h2 className="font-heading mt-1 text-lg font-semibold sm:mt-2 sm:text-2xl tracking-tight sm:text-3xl">
             Nossos <AccentWord>Valores</AccentWord>
           </h2>
         </Reveal>
@@ -44,12 +44,12 @@ export function AboutValuesShowcase({ values = DEFAULT_VALUES }: { values?: Abou
             {VALUES.map((value) => (
               <StaggerItem
                 key={value.number}
-              className={cn(MOBILE_CAROUSEL_ITEM, "group relative overflow-hidden rounded-[20px] border border-border/60 bg-card p-8 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/30 hover:ring-1 hover:ring-gold/30")}
+              className={cn(MOBILE_CAROUSEL_ITEM, "group relative overflow-hidden rounded-[20px] border border-border/60 bg-card p-5 sm:p-8 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/30 hover:ring-1 hover:ring-gold/30")}
               >
-                <p className="font-heading text-5xl font-bold text-gold/20 transition-colors duration-500 group-hover:text-gold/30">
+                <p className="font-heading text-3xl font-bold sm:text-5xl text-gold/20 transition-colors duration-500 group-hover:text-gold/30">
                   {value.number}
                 </p>
-                <p className="font-heading mt-2 text-2xl font-semibold">{value.title}</p>
+                <p className="font-heading mt-1 text-lg font-semibold sm:mt-2 sm:text-2xl">{value.title}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{value.text}</p>
               </StaggerItem>
             ))}
