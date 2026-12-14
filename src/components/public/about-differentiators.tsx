@@ -3,6 +3,7 @@ import { Cpu, HeartHandshake, MapPinned, ShieldCheck } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
 import { AccentWord } from "@/components/public/accent-word"
+import { AutoCarousel } from "@/components/public/auto-carousel"
 import { MOBILE_CAROUSEL, MOBILE_CAROUSEL_ITEM } from "@/components/public/mobile-carousel"
 import { cn } from "@/lib/utils"
 import { SectionBackdrop } from "@/components/public/section-backdrop"
@@ -58,20 +59,22 @@ export function AboutDifferentiators({
           </h2>
         </Reveal>
 
-        <StaggerGroup className={cn(MOBILE_CAROUSEL, "sm:grid-cols-2 lg:grid-cols-4")}>
-          {DIFERENCIAIS.map((item) => (
-            <StaggerItem
-              key={item.title}
-            className={cn(MOBILE_CAROUSEL_ITEM, "space-y-3 rounded-[20px] border border-white/10 bg-card/80 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30")}
-            >
-              <div className="flex size-11 items-center justify-center rounded-full bg-primary/15">
-                <item.icon className="size-5 text-gold" strokeWidth={1.5} />
-              </div>
-              <p className="font-medium text-foreground">{item.title}</p>
-              <p className="text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
+        <AutoCarousel>
+          <StaggerGroup className={cn(MOBILE_CAROUSEL, "sm:grid-cols-2 lg:grid-cols-4")}>
+            {DIFERENCIAIS.map((item) => (
+              <StaggerItem
+                key={item.title}
+              className={cn(MOBILE_CAROUSEL_ITEM, "space-y-3 rounded-[20px] border border-white/10 bg-card/80 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30")}
+              >
+                <div className="flex size-11 items-center justify-center rounded-full bg-primary/15">
+                  <item.icon className="size-5 text-gold" strokeWidth={1.5} />
+                </div>
+                <p className="font-medium text-foreground">{item.title}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </AutoCarousel>
       </div>
     </SectionBackdrop>
   )

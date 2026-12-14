@@ -4,6 +4,7 @@ import { Reveal } from "@/components/motion/reveal"
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
 import { AccentWord } from "@/components/public/accent-word"
 import { SectionBackdrop } from "@/components/public/section-backdrop"
+import { AutoCarousel } from "@/components/public/auto-carousel"
 import { MOBILE_CAROUSEL, MOBILE_CAROUSEL_ITEM } from "@/components/public/mobile-carousel"
 import { cn } from "@/lib/utils"
 
@@ -48,20 +49,22 @@ export function AboutMissionValues({
         </h2>
       </Reveal>
 
-      <StaggerGroup className={cn(MOBILE_CAROUSEL, "sm:grid-cols-2 lg:grid-cols-4")}>
-        {CARDS.map((card) => (
-          <StaggerItem
-            key={card.title}
-            className={cn(MOBILE_CAROUSEL_ITEM, "group flex flex-col items-center gap-4 rounded-[20px] border border-white/10 bg-card/75 p-8 text-center backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/30 hover:ring-1 hover:ring-gold/30")}
-          >
-            <div className="flex size-14 items-center justify-center rounded-full bg-primary/15 transition-transform duration-500 group-hover:scale-110">
-              <card.icon className="size-6 text-gold" strokeWidth={1.5} />
-            </div>
-            <h3 className="font-heading text-3xl font-semibold tracking-tight">{card.title}</h3>
-            <p className="text-sm leading-relaxed text-white/75">{card.text}</p>
-          </StaggerItem>
-        ))}
-      </StaggerGroup>
+      <AutoCarousel>
+        <StaggerGroup className={cn(MOBILE_CAROUSEL, "sm:grid-cols-2 lg:grid-cols-4")}>
+          {CARDS.map((card) => (
+            <StaggerItem
+              key={card.title}
+              className={cn(MOBILE_CAROUSEL_ITEM, "group flex flex-col items-center gap-4 rounded-[20px] border border-white/10 bg-card/75 p-8 text-center backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/30 hover:ring-1 hover:ring-gold/30")}
+            >
+              <div className="flex size-14 items-center justify-center rounded-full bg-primary/15 transition-transform duration-500 group-hover:scale-110">
+                <card.icon className="size-6 text-gold" strokeWidth={1.5} />
+              </div>
+              <h3 className="font-heading text-3xl font-semibold tracking-tight">{card.title}</h3>
+              <p className="text-sm leading-relaxed text-white/75">{card.text}</p>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+      </AutoCarousel>
       </div>
     </SectionBackdrop>
   )

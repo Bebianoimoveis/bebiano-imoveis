@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/motion/reveal"
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
 import { AccentWord } from "@/components/public/accent-word"
+import { AutoCarousel } from "@/components/public/auto-carousel"
 import { MOBILE_CAROUSEL, MOBILE_CAROUSEL_ITEM } from "@/components/public/mobile-carousel"
 import { cn } from "@/lib/utils"
 
@@ -38,20 +39,22 @@ export function AboutValuesShowcase({ values = DEFAULT_VALUES }: { values?: Abou
           </h2>
         </Reveal>
 
-        <StaggerGroup className={cn(MOBILE_CAROUSEL, "sm:grid-cols-2 lg:grid-cols-3")}>
-          {VALUES.map((value) => (
-            <StaggerItem
-              key={value.number}
-            className={cn(MOBILE_CAROUSEL_ITEM, "group relative overflow-hidden rounded-[20px] border border-border/60 bg-card p-8 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/30 hover:ring-1 hover:ring-gold/30")}
-            >
-              <p className="font-heading text-5xl font-bold text-gold/20 transition-colors duration-500 group-hover:text-gold/30">
-                {value.number}
-              </p>
-              <p className="font-heading mt-2 text-2xl font-semibold">{value.title}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{value.text}</p>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
+        <AutoCarousel>
+          <StaggerGroup className={cn(MOBILE_CAROUSEL, "sm:grid-cols-2 lg:grid-cols-3")}>
+            {VALUES.map((value) => (
+              <StaggerItem
+                key={value.number}
+              className={cn(MOBILE_CAROUSEL_ITEM, "group relative overflow-hidden rounded-[20px] border border-border/60 bg-card p-8 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/30 hover:ring-1 hover:ring-gold/30")}
+              >
+                <p className="font-heading text-5xl font-bold text-gold/20 transition-colors duration-500 group-hover:text-gold/30">
+                  {value.number}
+                </p>
+                <p className="font-heading mt-2 text-2xl font-semibold">{value.title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{value.text}</p>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </AutoCarousel>
       </div>
     </section>
   )

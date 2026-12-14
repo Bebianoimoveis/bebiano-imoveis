@@ -10,6 +10,7 @@ import {
 import { Reveal } from "@/components/motion/reveal"
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
 import { AccentWord } from "@/components/public/accent-word"
+import { AutoCarousel } from "@/components/public/auto-carousel"
 import { MOBILE_CAROUSEL, MOBILE_CAROUSEL_ITEM } from "@/components/public/mobile-carousel"
 import { cn } from "@/lib/utils"
 import { SectionBackdrop } from "@/components/public/section-backdrop"
@@ -47,22 +48,24 @@ export function AboutWhyChoose({ reasons = DEFAULT_WHY_CHOOSE }: { reasons?: Abo
         </h2>
       </Reveal>
 
-      <StaggerGroup className={cn(MOBILE_CAROUSEL, "sm:grid-cols-2 lg:grid-cols-3")}>
-        {REASONS.map((reason) => (
-          <StaggerItem
-            key={reason.title}
-            className={cn(MOBILE_CAROUSEL_ITEM, "flex items-start gap-4 rounded-[20px] border border-white/10 bg-card/80 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30")}
-          >
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/15">
-              <reason.icon className="size-5 text-gold" strokeWidth={1.5} />
-            </div>
-            <div>
-              <p className="font-medium text-foreground">{reason.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{reason.text}</p>
-            </div>
-          </StaggerItem>
-        ))}
-      </StaggerGroup>
+      <AutoCarousel>
+        <StaggerGroup className={cn(MOBILE_CAROUSEL, "sm:grid-cols-2 lg:grid-cols-3")}>
+          {REASONS.map((reason) => (
+            <StaggerItem
+              key={reason.title}
+              className={cn(MOBILE_CAROUSEL_ITEM, "flex items-start gap-4 rounded-[20px] border border-white/10 bg-card/80 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30")}
+            >
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/15">
+                <reason.icon className="size-5 text-gold" strokeWidth={1.5} />
+              </div>
+              <div>
+                <p className="font-medium text-foreground">{reason.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{reason.text}</p>
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+      </AutoCarousel>
     </div>
     </SectionBackdrop>
   )

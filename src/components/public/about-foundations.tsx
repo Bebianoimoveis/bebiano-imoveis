@@ -5,6 +5,7 @@ import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
 import { AccentWord } from "@/components/public/accent-word"
 import { SectionBackdrop } from "@/components/public/section-backdrop"
 import { cn } from "@/lib/utils"
+import { AutoCarousel } from "@/components/public/auto-carousel"
 import { MOBILE_CAROUSEL, MOBILE_CAROUSEL_ITEM } from "@/components/public/mobile-carousel"
 
 const PURPOSE_ICONS = [Flag, Sun, Users]
@@ -134,24 +135,26 @@ export function AboutFoundations({
             </h3>
           </Reveal>
 
-          <StaggerGroup className={cn(MOBILE_CAROUSEL, "sm:grid-cols-3")}>
-            {PROPOSITO.map((item) => (
-              <StaggerItem
-                key={item.title}
-                className={cn(
-                  CARD_CLASS,
-                  MOBILE_CAROUSEL_ITEM,
-                  "space-y-3 p-6 text-center transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30"
-                )}
-              >
-                <div className="mx-auto flex size-11 items-center justify-center rounded-full bg-primary/15">
-                  <item.icon className="size-5 text-gold" strokeWidth={1.5} />
-                </div>
-                <p className="font-heading text-xl font-semibold text-balance">{item.title}</p>
-                <p className="text-sm leading-relaxed text-white/75">{item.text}</p>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+          <AutoCarousel>
+            <StaggerGroup className={cn(MOBILE_CAROUSEL, "sm:grid-cols-3")}>
+              {PROPOSITO.map((item) => (
+                <StaggerItem
+                  key={item.title}
+                  className={cn(
+                    CARD_CLASS,
+                    MOBILE_CAROUSEL_ITEM,
+                    "space-y-3 p-6 text-center transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-gold/30"
+                  )}
+                >
+                  <div className="mx-auto flex size-11 items-center justify-center rounded-full bg-primary/15">
+                    <item.icon className="size-5 text-gold" strokeWidth={1.5} />
+                  </div>
+                  <p className="font-heading text-xl font-semibold text-balance">{item.title}</p>
+                  <p className="text-sm leading-relaxed text-white/75">{item.text}</p>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+          </AutoCarousel>
         </div>
       </SectionBackdrop>
     </>
